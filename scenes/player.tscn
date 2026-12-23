@@ -1,14 +1,37 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/player_controller.gd" id="1_controller"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape_player"]
-radius = 0.38
+radius = 0.36
 height = 1.8
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_player"]
-radius = 0.38
+radius = 0.36
 height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="Mat_suit"]
+albedo_color = Color(0.045, 0.09, 0.15, 1)
+metallic = 0.55
+roughness = 0.32
+
+[sub_resource type="StandardMaterial3D" id="Mat_cyan"]
+albedo_color = Color(0.05, 0.82, 1, 1)
+emission_enabled = true
+emission = Color(0.02, 0.55, 0.9, 1)
+emission_energy_multiplier = 1.4
+
+[sub_resource type="StandardMaterial3D" id="Mat_face"]
+albedo_color = Color(0.35, 0.55, 0.68, 1)
+metallic = 0.25
+roughness = 0.4
+
+[sub_resource type="BoxMesh" id="Mesh_torso"]
+size = Vector3(0.72, 0.78, 0.38)
+
+[sub_resource type="SphereMesh" id="Mesh_head"]
+radius = 0.25
+height = 0.5
 
 [node name="Player" type="CharacterBody3D"]
 script = ExtResource("1_controller")
@@ -18,14 +41,37 @@ position = Vector3(0, 0.9, 0)
 shape = SubResource("CapsuleShape_player")
 
 [node name="BodyMesh" type="MeshInstance3D" parent="."]
+visible = false
 position = Vector3(0, 0.9, 0)
 mesh = SubResource("CapsuleMesh_player")
 
+[node name="Torso" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.05, 0)
+mesh = SubResource("Mesh_torso")
+surface_material_override/0 = SubResource("Mat_suit")
+
+[node name="Head" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.62, 0)
+mesh = SubResource("Mesh_head")
+surface_material_override/0 = SubResource("Mat_face")
+
+[node name="Visor" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.66, -0.205)
+scale = Vector3(0.78, 0.28, 0.16)
+mesh = SubResource("Mesh_head")
+surface_material_override/0 = SubResource("Mat_cyan")
+
+[node name="CoreLight" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.1, -0.205)
+scale = Vector3(0.42, 0.12, 0.12)
+mesh = SubResource("Mesh_head")
+surface_material_override/0 = SubResource("Mat_cyan")
+
 [node name="CameraPivot" type="Node3D" parent="."]
-position = Vector3(0, 1.55, 0)
+position = Vector3(0, 1.48, 0)
 
 [node name="SpringArm3D" type="SpringArm3D" parent="CameraPivot"]
-spring_length = 4.0
+spring_length = 4.2
 collision_mask = 1
 
 [node name="Camera3D" type="Camera3D" parent="CameraPivot/SpringArm3D"]
