@@ -9,16 +9,13 @@ var look_delta := Vector2.ZERO
 
 var move_finger := -1
 var look_finger := -1
+var sprint_finger := -1
 var move_origin := Vector2.ZERO
 var move_current := Vector2.ZERO
 
 func _ready() -> void:
 	add_to_group("mobile_hud")
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	set_process(true)
-
-func _process(_delta: float) -> void:
-	queue_redraw()
 
 func _input(event: InputEvent) -> void:
 	var size := get_viewport_rect().size
@@ -31,29 +28,35 @@ func _input(event: InputEvent) -> void:
 				camera_toggle_requested = true
 				get_viewport().set_input_as_handled()
 			elif _inside_sprint(event.position, size):
+				sprint_finger = event.index
 				sprint_held = true
 				get_viewport().set_input_as_handled()
 			elif event.position.x < size.x * 0.46 and move_finger == -1:
 				move_finger = event.index
-				move_origin = event.position
+				move_origin = Vector2(size.x * 0.16, size.y * 0.78)
 				move_current = event.position
 				_update_move()
 				get_viewport().set_input_as_handled()
 			elif event.position.x >= size.x * 0.46 and look_finger == -1:
 				look_finger = event.index
 				get_viewport().set_input_as_handled()
+			queue_redraw()
 		else:
 			if event.index == move_finger:
 				move_finger = -1
 				move_vector = Vector2.ZERO
 			if event.index == look_finger:
 				look_finger = -1
-			sprint_held = false
+			if event.index == sprint_finger:
+				sprint_finger = -1
+				sprint_held = false
+			queue_redraw()
 	elif event is InputEventScreenDrag:
 		if event.index == move_finger:
 			move_current = event.position
 			_update_move()
 			get_viewport().set_input_as_handled()
+			queue_redraw()
 		elif event.index == look_finger:
 			look_delta += event.relative
 			get_viewport().set_input_as_handled()
