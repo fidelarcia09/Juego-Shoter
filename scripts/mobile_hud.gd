@@ -102,7 +102,7 @@ func _inside_stance(p: Vector2, s: Vector2) -> bool:
 	return p.distance_to(Vector2(s.x * 0.76, s.y * 0.70)) < 43.0
 
 func _inside_aim(p: Vector2, s: Vector2) -> bool:
-	return p.distance_to(Vector2(s.x * 0.88, s.y * 0.82)) < 43.0
+	return p.distance_to(Vector2(s.x * 0.87, s.y * 0.77)) < 43.0
 
 func _inside_jump(p: Vector2, s: Vector2) -> bool:
 	return p.distance_to(Vector2(s.x * 0.87, s.y * 0.62)) < 48.0
@@ -122,7 +122,7 @@ func _draw() -> void:
 	draw_circle(knob, 29.0, Color(0.10, 0.72, 0.95, 0.58))
 	_draw_button(Vector2(s.x * 0.87, s.y * 0.62), 39.0, "SALTO")
 	_draw_button(Vector2(s.x * 0.76, s.y * 0.70), 38.0, "AGACHAR")
-	_draw_button(Vector2(s.x * 0.88, s.y * 0.82), 38.0, "APUNTAR")
+	_draw_button(Vector2(s.x * 0.87, s.y * 0.77), 38.0, "APUNTAR")
 	_draw_button(Vector2(s.x * 0.69, s.y * 0.86), 39.0, "CORRER")
 	_draw_button(Vector2(s.x * 0.88, s.y * 0.89), 33.0, "CÁMARA")
 
