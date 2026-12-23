@@ -5,6 +5,8 @@ var move_vector := Vector2.ZERO
 var sprint_held := false
 var jump_requested := false
 var camera_toggle_requested := false
+var stance_requested := false
+var aim_requested := false
 var look_delta := Vector2.ZERO
 
 var move_finger := -1
@@ -26,6 +28,12 @@ func _input(event: InputEvent) -> void:
 				get_viewport().set_input_as_handled()
 			elif _inside_camera(event.position, size):
 				camera_toggle_requested = true
+				get_viewport().set_input_as_handled()
+			elif _inside_stance(event.position, size):
+				stance_requested = true
+				get_viewport().set_input_as_handled()
+			elif _inside_aim(event.position, size):
+				aim_requested = true
 				get_viewport().set_input_as_handled()
 			elif _inside_sprint(event.position, size):
 				sprint_finger = event.index
@@ -80,8 +88,24 @@ func consume_camera_toggle() -> bool:
 	camera_toggle_requested = false
 	return result
 
+func consume_stance() -> bool:
+	var result := stance_requested
+	stance_requested = false
+	return result
+
+func consume_aim() -> bool:
+	var result := aim_requested
+	aim_requested = false
+	return result
+
+func _inside_stance(p: Vector2, s: Vector2) -> bool:
+	return p.distance_to(Vector2(s.x * 0.76, s.y * 0.70)) < 43.0
+
+func _inside_aim(p: Vector2, s: Vector2) -> bool:
+	return p.distance_to(Vector2(s.x * 0.88, s.y * 0.82)) < 43.0
+
 func _inside_jump(p: Vector2, s: Vector2) -> bool:
-	return p.distance_to(Vector2(s.x * 0.87, s.y * 0.70)) < 52.0
+	return p.distance_to(Vector2(s.x * 0.87, s.y * 0.62)) < 48.0
 
 func _inside_sprint(p: Vector2, s: Vector2) -> bool:
 	return p.distance_to(Vector2(s.x * 0.69, s.y * 0.86)) < 48.0
@@ -96,7 +120,9 @@ func _draw() -> void:
 	draw_circle(base, 70.0, Color(0.04, 0.10, 0.17, 0.30))
 	draw_arc(base, 70.0, 0.0, TAU, 48, Color(0.20, 0.78, 1.0, 0.48), 2.0, true)
 	draw_circle(knob, 29.0, Color(0.10, 0.72, 0.95, 0.58))
-	_draw_button(Vector2(s.x * 0.87, s.y * 0.70), 43.0, "SALTO")
+	_draw_button(Vector2(s.x * 0.87, s.y * 0.62), 39.0, "SALTO")
+	_draw_button(Vector2(s.x * 0.76, s.y * 0.70), 38.0, "AGACHAR")
+	_draw_button(Vector2(s.x * 0.88, s.y * 0.82), 38.0, "APUNTAR")
 	_draw_button(Vector2(s.x * 0.69, s.y * 0.86), 39.0, "CORRER")
 	_draw_button(Vector2(s.x * 0.88, s.y * 0.89), 33.0, "CÁMARA")
 
